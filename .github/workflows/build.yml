@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'duelo-de-soberanos-neoforge-1.21.1-v4.zip'
+      - 'fixes/SkinRender.java'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -31,6 +32,9 @@ jobs:
       - name: Extract project
         run: unzip -q 'duelo-de-soberanos-neoforge-1.21.1-v4.zip' -d .
 
+      - name: Apply first-person rendering crash fix
+        run: cp fixes/SkinRender.java soberanos/src/main/java/dev/soberanos/client/SkinRender.java
+
       - name: Build mod
         working-directory: soberanos
         run: gradle build --no-daemon
@@ -38,6 +42,6 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Duelo-de-Soberanos-1.0.0
+          name: Duelo-de-Soberanos-v4.1-fixed
           path: soberanos/build/libs/*.jar
           if-no-files-found: error
