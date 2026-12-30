@@ -3,7 +3,7 @@ name: Build Duelo de Soberanos
 on:
   push:
     paths:
-      - 'duelo-de-soberanos-neoforge-1.21.1.zip'
+      - 'duelo-de-soberanos-neoforge-1.21.1-v2 (1).zip'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -29,7 +29,7 @@ jobs:
           gradle-version: '8.10.2'
 
       - name: Extract project
-        run: unzip -q duelo-de-soberanos-neoforge-1.21.1.zip -d .
+        run: unzip -q duelo-de-soberanos-neoforge-1.21.1-v2 (1).zip -d .
 
       - name: Build mod
         working-directory: soberanos
